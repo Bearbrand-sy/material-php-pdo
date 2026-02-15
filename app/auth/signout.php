@@ -7,7 +7,7 @@ require_once '../../includes/activity-logger.php';
 if (isset($_SESSION['user_id']) && isset($_SESSION['email'])) {
     logActivity($pdo, $_SESSION['user_id'], $_SESSION['email'], 'logout', 'success');
     
-    echo "Logging out Successfully!";
+    echo "<script> alert('Logging out successfully!'); </script>";
 }
 
 session_destroy();
