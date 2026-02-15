@@ -86,61 +86,78 @@ table.dataTable {
 .badge-failed { background: #dc3545; }
 </style>
 
-<div class="nav" style="padding-bottom:15px;">
-    <a href="<?php echo BASE_URL; ?>/app/users/dashboard.php">User Management |</a>
-    <a href="<?php echo BASE_URL; ?>/app/users/user-create.php">Create User |</a>
-    <a href="<?php echo BASE_URL; ?>/app/auth/signout.php">Logout</a>
-</div>
-
-<div class="card">
-    <h2>Manager Dashboard</h2>
-    <p style="color: #666; margin-top: 10px;">
-        <strong>Welcome, <?php echo htmlspecialchars($_SESSION['email']); ?></strong><br>
-        Role: <span class="badge badge-manager">Manager</span>
-    </p>
-</div>
-
-<h2>User Statistics</h2>
-
-<div class="stat-grid">
-    <div class="stat-card" style="background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);">
-        <h3><?php echo $totalUsers; ?></h3>
-        <p>Total Users</p>
+<div class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:white;">Navigation</h2>
+        </div>
+                <div class="sidebar-user">
+                    <div class="sidebar-user-email">
+                        <?php echo htmlspecialchars($_SESSION['email']); ?>
+                    </div>
+                    <div class="sidebar-user-role">User</div>
+                </div>
+                <div class="sidebar-menu">
+                    <a href="<?php echo BASE_URL; ?>/app/users/dashboard.php" class="active">Dashboard</a>
+                    <a href="<?php echo BASE_URL; ?>/app/users/user-create.php">Create User</a>
+                    <a href="<?php echo BASE_URL; ?>/app/auth/signout.php">Logout</a>
+                </div>
     </div>
-    <div class="stat-card" style="background: linear-gradient(135deg, #bdbdbd 0%, #9e9e9e 100%);">
-        <h3><?php echo $unverifiedUsers; ?></h3>
-        <p>Unverified Users</p>
-    </div>
-</div>
 
-<h2>Activity Analytics (Manager & Users Only)</h2>
+<div class="container">
+    <div class="main-content">
+        <div class="card">
+            <h2>Manager Dashboard</h2>
+            <p style="color: #666; margin-top: 10px;">
+                <strong>Welcome, <?php echo htmlspecialchars($_SESSION['email']); ?></strong><br>
+                Role: <span class="badge badge-manager">Manager</span>
+            </p>
+        </div>
 
-<div class="chart-grid">
-    <div class="chart-container">
-        <h3>Daily Activity Trend (Last 7 Days)</h3>
-        <canvas id="dailyActivityChart"></canvas>
-    </div>
-    <div class="chart-container">
-        <h3>Top Actions</h3>
-        <canvas id="actionChart"></canvas>
-    </div>
-</div>
+        <h2>User Statistics</h2>
 
-<div class="card">
-    <h2>Manager Capabilities</h2>
-    <ul style="margin: 15px 0 0 20px; line-height: 1.8;">
-        <li><strong>Manage Users:</strong> Create, edit, and delete regular users only</li>
-        <li><strong>View Reports:</strong> Access user data and analytics</li>
-        <li><strong>Team Management:</strong> Oversee user activities</li>
-        <li><strong>Restrictions:</strong>
-            <ul style="margin-top: 5px;">
-                <li>Cannot view Admin activities</li>
-                <li>Cannot manage Admins or other Managers</li>
-                <li>Cannot delete own account</li>
+        <div class="stat-grid">
+            <div class="stat-card" style="background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);">
+                <h3><?php echo $totalUsers; ?></h3>
+                <p>Total Users</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #bdbdbd 0%, #9e9e9e 100%);">
+                <h3><?php echo $unverifiedUsers; ?></h3>
+                <p>Unverified Users</p>
+            </div>
+        </div>
+
+        <h2>Activity Analytics (Manager & Users Only)</h2>
+
+        <div class="chart-grid">
+            <div class="chart-container">
+                <h3>Daily Activity Trend (Last 7 Days)</h3>
+                <canvas id="dailyActivityChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Top Actions</h3>
+                <canvas id="actionChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Manager Capabilities</h2>
+            <ul style="margin: 15px 0 0 20px; line-height: 1.8;">
+                <li><strong>Manage Users:</strong> Create, edit, and delete regular users only</li>
+                <li><strong>View Reports:</strong> Access user data and analytics</li>
+                <li><strong>Team Management:</strong> Oversee user activities</li>
+                <li><strong>Restrictions:</strong>
+                    <ul style="margin-top: 5px;">
+                        <li>Cannot view Admin activities</li>
+                        <li>Cannot manage Admins or other Managers</li>
+                        <li>Cannot delete own account</li>
+                    </ul>
+                </li>
             </ul>
-        </li>
-    </ul>
+        </div>
+    </div>
 </div>
+
+
 
 <!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
