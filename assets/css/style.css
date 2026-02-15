@@ -17,13 +17,15 @@ body {
   background: #1976d2;
   color: white;
   position: fixed;
+  top: 0;
+  left: 0;
   height: 100vh;
   overflow-y: auto;
-  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  margin-right: 3rem;
 }
 
 .sidebar-header {
-  padding: 20px;
+  padding: 10px;
   background: #1565c0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -31,6 +33,7 @@ body {
 .sidebar-header h2 {
   font-size: 20px;
   font-weight: 500;
+  color: white;
 }
 
 .sidebar-user {
@@ -43,15 +46,6 @@ body {
   font-size: 13px;
   opacity: 0.9;
   margin-bottom: 5px;
-}
-
-.sidebar-user-role {
-  display: inline-block;
-  padding: 4px 12px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 500;
 }
 
 .sidebar-menu {
@@ -84,8 +78,7 @@ body {
 .main-content {
   margin-left: 250px;
   flex: 1;
-  display: flex;
-  flex-direction: column;
+  padding: 20px;
 }
 
 /* Navbar */
@@ -114,7 +107,6 @@ body {
 .container {
   flex: 1;
   padding: 30px;
-  max-width: 1400px;
   width: 100%;
 }
 

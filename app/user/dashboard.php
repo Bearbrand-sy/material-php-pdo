@@ -97,15 +97,29 @@ table.dataTable {
 .badge-failed { background: #dc3545; }
 </style>
 
-<div class="nav" style="padding-bottom:15px;">
-    <a href="<?php echo BASE_URL; ?>/app/users/dashboard.php">User Management |</a>
-    <a href="<?php echo BASE_URL; ?>/app/users/user-create.php">Create User |</a>
-    <a href="<?php echo BASE_URL; ?>/app/auth/signout.php">Logout</a>
+<div class="sidebar">
+
+    <div class="sidebar-header">
+        <h2 style="color:white;">Navigation</h2>
+    </div>
+            <div class="sidebar-user">
+                <div class="sidebar-user-email">
+                    <?php echo htmlspecialchars($_SESSION['email']); ?>
+                </div>
+                <div class="sidebar-user-role">User</div>
+            </div>
+            <div class="sidebar-menu">
+                <a href="<?php echo BASE_URL; ?>/app/users/dashboard.php" class="active">Dashboard</a>
+                <a href="<?php echo BASE_URL; ?>/app/users/user-create.php">Create User</a>
+                <a href="<?php echo BASE_URL; ?>/app/auth/signout.php">Logout</a>
+            </div>
 </div>
 
-<div class="card">
+
+<div class="main-content">
+        <div class="card">
     <h2>User Dashboard</h2>
-    <p style="color: #666; margin-top: 10px;">
+    <p style="color: #667; margin-top: 10px;">
         <strong>Welcome, <?php echo htmlspecialchars($_SESSION['email']); ?></strong><br>
         Role: <span class="badge badge-user">User</span>
     </p>
@@ -156,6 +170,8 @@ table.dataTable {
         </li>
     </ul>
 </div>
+</div>
+
 
 <!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
