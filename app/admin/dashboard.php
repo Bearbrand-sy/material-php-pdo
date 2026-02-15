@@ -102,56 +102,72 @@ table.dataTable {
 .badge-failed { background: #dc3545; }
 </style>
 
-<div class="nav" style="padding-bottom:15px;">
-    <a href="<?php echo BASE_URL; ?>/app/users/dashboard.php">User Management |</a>
-    <a href="<?php echo BASE_URL; ?>/app/users/user-create.php">Create User |</a>
-    <a href="<?php echo BASE_URL; ?>/app/auth/signout.php">Logout</a>
+<div class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:white;">Navigation</h2>
+        </div>
+                <div class="sidebar-user">
+                    <div class="sidebar-user-email">
+                        <?php echo htmlspecialchars($_SESSION['email']); ?>
+                    </div>
+                    <div class="sidebar-user-role">User</div>
+                </div>
+                <div class="sidebar-menu">
+                    <a href="<?php echo BASE_URL; ?>/app/users/dashboard.php" class="active">Dashboard</a>
+                    <a href="<?php echo BASE_URL; ?>/app/users/user-create.php">Create User</a>
+                    <a href="<?php echo BASE_URL; ?>/app/auth/signout.php">Logout</a>
+        </div>
 </div>
 
-<h1>Admin Dashboard</h1>
+<div class="container">
+    <div class="main-content">
+        <h1>Admin Dashboard</h1>
 
-<div class="info-box">
-    <strong>Welcome, <?php echo htmlspecialchars($_SESSION['email']); ?></strong><br>
-    Role: <span class="badge badge-admin">Admin</span>
+            <div class="info-box">
+                <strong>Welcome, <?php echo htmlspecialchars($_SESSION['email']); ?></strong><br>
+                Role: <span class="badge badge-admin">Admin</span>
+            </div>
+
+            <h2>System Statistics</h2>
+
+            <div class="stat-grid">
+                <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h3><?php echo $totalUsers; ?></h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <h3><?php echo $totalAdmins; ?></h3>
+                    <p>Admins</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%); color: #333;">
+                    <h3><?php echo $totalManagers; ?></h3>
+                    <p>Managers</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); color: #333;">
+                    <h3><?php echo $totalRegularUsers; ?></h3>
+                    <p>Regular Users</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333;">
+                    <h3><?php echo $unverifiedUsers; ?></h3>
+                    <p>Unverified</p>
+                </div>
+            </div>
+
+            <h2>Activity Analytics (Last 30 Days)</h2>
+
+            <div class="chart-grid">
+                <div class="chart-container">
+                    <h3>Daily Activity Trend (Last 7 Days)</h3>
+                    <canvas id="dailyActivityChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Top Actions</h3>
+                    <canvas id="actionChart"></canvas>
+                </div>
+            </div>
+    </div>
 </div>
 
-<h2>System Statistics</h2>
-
-<div class="stat-grid">
-    <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-        <h3><?php echo $totalUsers; ?></h3>
-        <p>Total Users</p>
-    </div>
-    <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-        <h3><?php echo $totalAdmins; ?></h3>
-        <p>Admins</p>
-    </div>
-    <div class="stat-card" style="background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%); color: #333;">
-        <h3><?php echo $totalManagers; ?></h3>
-        <p>Managers</p>
-    </div>
-    <div class="stat-card" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); color: #333;">
-        <h3><?php echo $totalRegularUsers; ?></h3>
-        <p>Regular Users</p>
-    </div>
-    <div class="stat-card" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333;">
-        <h3><?php echo $unverifiedUsers; ?></h3>
-        <p>Unverified</p>
-    </div>
-</div>
-
-<h2>Activity Analytics (Last 30 Days)</h2>
-
-<div class="chart-grid">
-    <div class="chart-container">
-        <h3>Daily Activity Trend (Last 7 Days)</h3>
-        <canvas id="dailyActivityChart"></canvas>
-    </div>
-    <div class="chart-container">
-        <h3>Top Actions</h3>
-        <canvas id="actionChart"></canvas>
-    </div>
-</div>
 
 <!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
