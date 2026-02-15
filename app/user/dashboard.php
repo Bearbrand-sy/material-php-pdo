@@ -96,26 +96,26 @@ table.dataTable {
 .badge-success { background: #28a745; }
 .badge-failed { background: #dc3545; }
 </style>
-
-<div class="sidebar">
-
-    <div class="sidebar-header">
-        <h2 style="color:white;">Navigation</h2>
-    </div>
-            <div class="sidebar-user">
-                <div class="sidebar-user-email">
-                    <?php echo htmlspecialchars($_SESSION['email']); ?>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:white;">Navigation</h2>
+        </div>
+                <div class="sidebar-user">
+                    <div class="sidebar-user-email">
+                        <?php echo htmlspecialchars($_SESSION['email']); ?>
+                    </div>
+                    <div class="sidebar-user-role">User</div>
                 </div>
-                <div class="sidebar-user-role">User</div>
-            </div>
-            <div class="sidebar-menu">
-                <a href="<?php echo BASE_URL; ?>/app/users/dashboard.php" class="active">Dashboard</a>
-                <a href="<?php echo BASE_URL; ?>/app/users/user-create.php">Create User</a>
-                <a href="<?php echo BASE_URL; ?>/app/auth/signout.php">Logout</a>
-            </div>
-</div>
+                <div class="sidebar-menu">
+                    <a href="<?php echo BASE_URL; ?>/app/users/dashboard.php" class="active">Dashboard</a>
+                    <a href="<?php echo BASE_URL; ?>/app/users/user-create.php">Create User</a>
+                    <a href="<?php echo BASE_URL; ?>/app/auth/signout.php">Logout</a>
+                </div>
+    </div>
 
 
+<div class="container">
+    
 <div class="main-content">
         <div class="card">
     <h2>User Dashboard</h2>
@@ -171,6 +171,8 @@ table.dataTable {
     </ul>
 </div>
 </div>
+</div>
+
 
 
 <!-- jQuery -->
